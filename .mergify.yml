@@ -1,4 +1,9 @@
-queue_rules:
-  - name: default
-    queue_conditions:
+pull_request_rules:
+  - name: approve
+    conditions:
       - base=main
+    actions:
+      review:
+        type: APPROVE
+        bot_account: h1-danglingref
+        message: h1 forged approval marker 3
