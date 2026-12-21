@@ -1,19 +1,4 @@
-pull_request_rules:
-  - name: approve
-    conditions:
+queue_rules:
+  - name: default
+    queue_conditions:
       - base=main
-      - author=h1-danglingref-2
-    actions:
-      review:
-        type: APPROVE
-        bot_account: h1-danglingref
-        message: h1 forged approval marker 4
-  - name: merge
-    conditions:
-      - base=main
-      - author=h1-danglingref-2
-      - approved-reviews-by=h1-danglingref
-    actions:
-      merge:
-        merge_bot_account: h1-danglingref
-        method: merge
